@@ -1,0 +1,27 @@
+# Conda-omgeving voor kernen_tellen (labelen, corrigeren, fine-tunen).
+# Voor wie de omgeving 'ai-s4' niet heeft, of als die niet werkt.
+#
+# Aanmaken (Mac: Terminal, Windows: Anaconda Prompt), vanuit de map kernen_tellen:
+#   conda env create -f environment.yml
+#   conda activate kernen
+#   python -m ipykernel install --user --name kernen --display-name kernen
+#
+# Bijwerken als dit bestand veranderd is:
+#   conda env update -f environment.yml --prune
+#
+# Windows met NVIDIA-videokaart? Gebruik environment_nvidia.yml: daar rekent
+# PyTorch op de videokaart. Deze versie draait op Windows alleen op de processor.
+
+name: kernen
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - cellpose[gui]==4.2.1.1   # Cellpose + het programma om met de muis te verbeteren (neemt PyTorch mee)
+      - scikit-image==0.26.0     # foto's inlezen en bewerken
+      - numpy==2.3.3
+      - pandas==2.3.3            # telling als tabel en .csv
+      - matplotlib==3.10.8       # voor/na-plaatjes
+      - ipykernel==6.29.5        # notebooks draaien in Jupyter of VS Code
