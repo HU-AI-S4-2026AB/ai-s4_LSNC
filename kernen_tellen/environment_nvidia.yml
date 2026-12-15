@@ -1,0 +1,27 @@
+# Conda-omgeving voor kernen_tellen, voor Windows (of Linux) MET een NVIDIA-videokaart.
+# Zelfde pakketten als environment.yml, maar PyTorch rekent op de videokaart (CUDA): veel sneller.
+# Mac, of geen NVIDIA-kaart? Gebruik environment.yml.
+#
+# Aanmaken (Anaconda Prompt), vanuit de map kernen_tellen (~2,5 GB):
+#   conda env create -f environment_nvidia.yml
+#   conda activate kernen
+#   python -m ipykernel install --user --name kernen --display-name kernen
+#
+# Bijwerken als dit bestand veranderd is:
+#   conda env update -f environment_nvidia.yml --prune
+
+name: kernen
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126   # PyTorch met CUDA
+      - torch==2.9.1+cu126
+      - cellpose[gui]==4.2.1.1   # Cellpose + het programma om met de muis te verbeteren
+      - scikit-image==0.26.0     # foto's inlezen en bewerken
+      - numpy==2.3.3
+      - pandas==2.3.3            # telling als tabel en .csv
+      - matplotlib==3.10.8       # voor/na-plaatjes
+      - ipykernel==6.29.5        # notebooks draaien in Jupyter of VS Code
