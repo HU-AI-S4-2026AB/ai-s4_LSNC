@@ -1,4 +1,6 @@
 data/
 output/
 .DS_Store
+archief/
+__pycache__/
 rhodamine_data/
